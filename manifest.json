@@ -1,0 +1,53 @@
+{
+  "name": "DASEINPRESENT",
+  "short_name": "DASEIN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3203/3203071.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
+---
+
+### 第三步：在 GitHub 新增 `sw.js`
+
+再次點擊 **"Add file"** ➜ **"Create new file"**。
+這次檔名輸入：`sw.js`
+把下面這段代碼貼進去，點擊 Commit：
+
+```javascript
+const CACHE_NAME = 'dasein-app-v1';
+const urlsToCache = [
+  './index.html',
+  './manifest.json'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => {
+        return cache.addAll(urlsToCache);
+      })
+  );
+});
+
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request)
+      .then(response => {
+        return response || fetch(event.request);
+      })
+  );
+});
+
+完成這三個動作後，等個 1~2 分鐘。拿起您的 iPhone 打開 Safari，輸入您的網址。點擊下方中間的「分享」按鈕，選擇 **「加入主畫面 (Add to Home Screen)」**。
+
+回到手機桌面，您的專屬打卡 APP 就誕生了！
